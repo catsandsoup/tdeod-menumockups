@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eve of Destruction — 3D Garage & Paint Shader Turntable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<style>
+  :root {
+    --o: #ffab47; --o2: #f28f24; --t: #f5f7fa; --g: #a9b1bd;
+    --l: #38414f; --p: rgba(21, 28, 38, 0.90);
+    --cd: "DIN Condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0c1016; color: var(--t); font-family: "Inter", system-ui, sans-serif; }
+  #viewport, #viewport canvas { touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
+  #viewport { position: fixed; inset: 0; cursor: grab; }
+  #viewport:active { cursor: grabbing; }
+  .hud-top {
+    position: fixed; top: 18px; left: 24px; right: 24px; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; pointer-events: none;
+  }
+  .title-block h1 { font-family: var(--cd); font-size: 38px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; }
+  .title-block p { font-size: 13px; color: var(--g); margin-top: 4px; }
+  .light-tabs { display: flex; gap: 6px; pointer-events: auto; }
+  .pill {
+    appearance: none; border: 1px solid var(--l); background: var(--p); color: var(--g);
+    padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+    backdrop-filter: blur(8px); transition: all 0.15s;
+  }
+  .pill:hover { color: var(--t); border-color: var(--o); }
+  .pill.active { background: var(--o); color: #11161d; border-color: var(--o); }
+  .panel {
+    position: fixed; left: 24px; bottom: 24px; width: min(360px, calc(100vw - 48px)); z-index: 10;
+    background: var(--p); border: 1px solid var(--l); border-radius: 10px; padding: 16px;
+    backdrop-filter: blur(12px); box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+  }
+  .sec-label { font-family: var(--cd); font-size: 15px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--o); margin-bottom: 8px; margin-top: 12px; }
+  .sec-label:first-child { margin-top: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .swatch {
+    width: 28px; height: 28px; border-radius: 6px; border: 2px solid rgba(255,255,255,0.2);
+    cursor: pointer; transition: transform 0.12s, border-color 0.12s;
+  }
+  .swatch:hover { transform: scale(1.08); }
+  .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--o); }
+  .slider-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 12px; color: var(--g); }
+  .slider-row input { flex: 1; accent-color: var(--o); }
+  .hint-box {
+    position: fixed; right: 24px; bottom: 24px; z-index: 10;
+    background: var(--p); border: 1px solid var(--l); border-radius: 8px;
+    padding: 10px 14px; font-size: 12px; color: var(--g); backdrop-filter: blur(8px);
+  }
+  .hint-box b { color: var(--o); }
+</style>
+</head>
+<body>
+<div id="viewport"></div>
+<div class="hud-top">
+  <div class="title-block">
+    <h1 id="car-title">DETENTION STOCK CAR</h1>
+    <p>Real-Time WebGL PBR Turntable · 6 Paint Shop Finishes · 4 Lighting Environments</p>
+  </div>
+  <div class="light-tabs" id="light-tabs"></div>
+</div>
+<div class="panel">
+  <div class="sec-label">Vehicle Class</div>
+  <div class="row" id="veh-row"></div>
+  <div class="sec-label">Base Paint Swatch</div>
+  <div class="row" id="swatch-row"></div>
+  <div class="sec-label">Material Finish (Paint Shop Spec)</div>
+  <div class="row" id="finish-row"></div>
+  <div class="sec-label">Authored Wear &amp; Turntable</div>
+  <div class="slider-row"><span>Wear</span><input id="wear-slider" type="range" min="0" max="100" value="18"><span id="wear-val">18%</span></div>
+  <div class="slider-row">
+    <button class="pill active" id="btn-spin" type="button">Auto-Orbit: ON</button>
+    <button class="pill" id="btn-reset" type="button">Reset Camera</button>
+  </div>
+</div>
+<div class="hint-box"><b>Drag</b> Orbit 360° · <b>Scroll</b> Zoom · <b>Q/E</b> Switch Vehicle</div>
+
+<script>
+const VEHICLES = [
+  { id: 'stock', name: 'DETENTION STOCK CAR', w: 2.0, h: 0.72, l: 4.5, cabH: 0.56, cabL: 1.9, cabZ: -0.15, number: '47' },
+  { id: 'bus', name: 'SCHOOL BUS', w: 2.3, h: 1.35, l: 7.4, cabH: 0.75, cabL: 6.2, cabZ: -0.35, number: '12' },
+  { id: 'hearse', name: 'MIDNIGHT HEARSE', w: 2.05, h: 0.75, l: 5.3, cabH: 0.65, cabL: 3.1, cabZ: -0.8, number: '13' },
+  { id: 'phantom', name: 'THE PHANTOM', w: 2.1, h: 0.64, l: 4.65, cabH: 0.48, cabL: 1.75, cabZ: -0.25, number: '00' }
+];
+const SWATCHES = ['#AE1D22', '#FFAB47', '#1E64C8', '#228B4E', '#F0F3F7', '#1A1F28', '#8B2FC9', '#D8C228'];
+const FINISHES = [
+  { id: 'Gloss', metal: 0.25, rough: 0.14 },
+  { id: 'Matte', metal: 0.05, rough: 0.88 },
+  { id: 'Metallic', metal: 0.82, rough: 0.26 },
+  { id: 'Pearl', metal: 0.62, rough: 0.18 },
+  { id: 'Chrome', metal: 0.98, rough: 0.06 },
+  { id: 'Weathered', metal: 0.18, rough: 0.76 }
+];
+const LIGHTS = [
+  { id: 'Garage', bg: 0x0d1219, fog: 0x0d1219, amb: 0x445066, key: 0xffd2a1, keyI: 2.4, rim: 0x4ea3ff, rimI: 1.4 },
+  { id: 'Daylight', bg: 0x6f8fa8, fog: 0x7c9bb3, amb: 0xaec4d8, key: 0xfff8ea, keyI: 2.8, rim: 0x8cc2ff, rimI: 0.9 },
+  { id: 'Night', bg: 0x06080d, fog: 0x06080d, amb: 0x1a2438, key: 0xff9b38, keyI: 2.0, rim: 0x2c6dff, rimI: 2.2 },
+  { id: 'Neutral', bg: 0x1e242e, fog: 0x1e242e, amb: 0x9099a8, key: 0xffffff, keyI: 2.1, rim: 0xd0d8e6, rimI: 1.0 }
+];
+
+let state = { veh: 0, color: '#AE1D22', finish: 'Metallic', light: 'Garage', wear: 18, spin: true };
+
+const container = document.getElementById('viewport');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+container.appendChild(renderer.domElement);
+
+const ambLight = new THREE.AmbientLight(0x445066, 1.1);
+scene.add(ambLight);
+const keyLight = new THREE.DirectionalLight(0xffd2a1, 2.4);
+keyLight.position.set(6, 9, 6);
+keyLight.castShadow = true;
+scene.add(keyLight);
+const rimLight = new THREE.DirectionalLight(0x4ea3ff, 1.4);
+rimLight.position.set(-7, 5, -6);
+scene.add(rimLight);
+
+// Garage floor + grid ring
+const floorGeo = new THREE.CircleGeometry(18, 64);
+const floorMat = new THREE.MeshStandardMaterial({ color: 0x151b24, roughness: 0.55, metalness: 0.2 });
+const floor = new THREE.Mesh(floorGeo, floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const ringGeo = new THREE.RingGeometry(4.2, 4.35, 64);
+const ringMat = new THREE.MeshBasicMaterial({ color: 0xffab47, side: THREE.DoubleSide, transparent: true, opacity: 0.45 });
+const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+ringMesh.rotation.x = -Math.PI / 2;
+ringMesh.position.y = 0.01;
+scene.add(ringMesh);
+
+const carGroup = new THREE.Group();
+scene.add(carGroup);
+let paintMat = new THREE.MeshStandardMaterial({ color: state.color, metalness: 0.82, roughness: 0.26 });
+
+function tryLoadGLB(id) {
+  if (typeof THREE.GLTFLoader === 'undefined' || location.protocol === 'about:') return;
+  const loader = new THREE.GLTFLoader();
+  loader.load(`../../assets/models/${id}.glb`, gltf => {
+    if (VEHICLES[state.veh].id !== id) return;
+    while (carGroup.children.length) carGroup.remove(carGroup.children[0]);
+    const model = gltf.scene;
+    model.traverse(node => {
+      if (node.isMesh) {
+        node.castShadow = true; node.receiveShadow = true;
+        if (/body|paint|chassis/i.test(node.name)) node.material = paintMat;
+      }
+    });
+    carGroup.add(model);
+  }, undefined, () => {});
+}
+
+function buildCar() {
+  while (carGroup.children.length) carGroup.remove(carGroup.children[0]);
+  const v = VEHICLES[state.veh];
+  document.getElementById('car-title').textContent = v.name;
+  tryLoadGLB(v.id);
+
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x161a20, roughness: 0.8, metalness: 0.2 });
+  const chromeMat = new THREE.MeshStandardMaterial({ color: 0xd9e1ec, roughness: 0.15, metalness: 0.95 });
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0x0d1520, roughness: 0.08, metalness: 0.9, transparent: true, opacity: 0.82 });
+  const headMat = new THREE.MeshStandardMaterial({ color: 0xfff0c2, emissive: 0xffd27a, emissiveIntensity: 1.4 });
+  const tailMat = new THREE.MeshStandardMaterial({ color: 0xff3b2f, emissive: 0xd92018, emissiveIntensity: 1.2 });
+
+  // Lower chassis
+  const body = new THREE.Mesh(new THREE.BoxGeometry(v.w, v.h, v.l), paintMat);
+  body.position.y = 0.55 + v.h / 2;
+  body.castShadow = true;
+  carGroup.add(body);
+
+  // Cabin
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(v.w * 0.88, v.cabH, v.cabL), paintMat);
+  cab.position.set(0, 0.55 + v.h + v.cabH / 2 - 0.03, v.cabZ);
+  cab.castShadow = true;
+  carGroup.add(cab);
+
+  // Windshield / windows
+  const win = new THREE.Mesh(new THREE.BoxGeometry(v.w * 0.89, v.cabH * 0.72, v.cabL * 0.92), glassMat);
+  win.position.set(0, 0.55 + v.h + v.cabH * 0.52, v.cabZ);
+  carGroup.add(win);
+
+  // Front & rear steel demolition bumpers
+  const fBump = new THREE.Mesh(new THREE.BoxGeometry(v.w * 1.04, 0.22, 0.22), chromeMat);
+  fBump.position.set(0, 0.62, v.l / 2 + 0.08);
+  carGroup.add(fBump);
+  const rBump = new THREE.Mesh(new THREE.BoxGeometry(v.w * 1.04, 0.22, 0.22), chromeMat);
+  rBump.position.set(0, 0.62, -v.l / 2 - 0.08);
+  carGroup.add(rBump);
+
+  // Headlights & Taillights
+  for (const sx of [-1, 1]) {
+    const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.08), headMat);
+    hl.position.set(sx * (v.w * 0.34), 0.55 + v.h * 0.62, v.l / 2 + 0.02);
+    carGroup.add(hl);
+    const tl = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.14, 0.08), tailMat);
+    tl.position.set(sx * (v.w * 0.34), 0.55 + v.h * 0.62, -v.l / 2 - 0.02);
+    carGroup.add(tl);
+  }
+
+  // 4 Wheels
+  const wheelZ = [v.l * 0.31, -v.l * 0.31];
+  for (const wz of wheelZ) {
+    for (const sx of [-1, 1]) {
+      const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.34, 24), darkMat);
+      tire.rotation.z = Math.PI / 2;
+      tire.position.set(sx * (v.w / 2 - 0.04), 0.42, wz);
+      tire.castShadow = true;
+      carGroup.add(tire);
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.36, 16), chromeMat);
+      rim.rotation.z = Math.PI / 2;
+      rim.position.set(sx * (v.w / 2 - 0.04), 0.42, wz);
+      carGroup.add(rim);
+    }
+  }
+}
+
+function updateMaterial() {
+  const f = FINISHES.find(x => x.id === state.finish) || FINISHES[0];
+  const wearRatio = state.wear / 100;
+  paintMat.color.set(state.color);
+  paintMat.metalness = Math.max(0, f.metal * (1 - wearRatio * 0.55));
+  paintMat.roughness = Math.min(1, f.rough + wearRatio * 0.45);
+  paintMat.needsUpdate = true;
+}
+
+function updateLighting() {
+  const L = LIGHTS.find(x => x.id === state.light) || LIGHTS[0];
+  scene.background = new THREE.Color(L.bg);
+  scene.fog = new THREE.Fog(L.fog, 14, 34);
+  ambLight.color.setHex(L.amb);
+  keyLight.color.setHex(L.key);
+  keyLight.intensity = L.keyI;
+  rimLight.color.setHex(L.rim);
+  rimLight.intensity = L.rimI;
+}
+
+// Orbit & Multi-Touch Pinch controls (Pointer Events Level 3)
+let yaw = 0.65, pitch = 0.26, dist = 8.4, dragging = false, lx = 0, ly = 0;
+const activePtrs = new Map();
+let prevPinchDist = null;
+window.__eodGarageState = () => ({ yaw, pitch, dist, pointers: activePtrs.size });
+
+container.addEventListener('pointerdown', e => {
+  activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  try { container.setPointerCapture(e.pointerId); } catch(err) {}
+  if (activePtrs.size === 1) {
+    dragging = true; lx = e.clientX; ly = e.clientY; prevPinchDist = null;
+  } else if (activePtrs.size === 2) {
+    dragging = false;
+    const [p1, p2] = Array.from(activePtrs.values());
+    prevPinchDist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+  }
+});
+function endPtr(e) {
+  activePtrs.delete(e.pointerId);
+  if (activePtrs.size < 2) prevPinchDist = null;
+  if (activePtrs.size === 1) {
+    const [p1] = Array.from(activePtrs.values());
+    dragging = true; lx = p1.x; ly = p1.y;
+  } else {
+    dragging = false;
+  }
+}
+container.addEventListener('pointerup', endPtr);
+container.addEventListener('pointercancel', endPtr);
+container.addEventListener('pointermove', e => {
+  if (!activePtrs.has(e.pointerId)) return;
+  activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (activePtrs.size === 2) {
+    const [p1, p2] = Array.from(activePtrs.values());
+    const d = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    if (prevPinchDist && d > 0) {
+      dist = Math.max(4.5, Math.min(15, dist * (prevPinchDist / d)));
+    }
+    prevPinchDist = d;
+    return;
+  }
+  if (!dragging) return;
+  yaw -= (e.clientX - lx) * 0.008;
+  pitch = Math.max(0.08, Math.min(1.15, pitch + (e.clientY - ly) * 0.006));
+  lx = e.clientX; ly = e.clientY;
+});
+container.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+container.addEventListener('wheel', e => {
+  dist = Math.max(4.5, Math.min(15, dist + e.deltaY * 0.006));
+}, { passive: true });
+
+function renderControls() {
+  const vr = document.getElementById('veh-row'); vr.innerHTML = '';
+  VEHICLES.forEach((v, i) => {
+    const b = document.createElement('button');
+    b.className = 'pill' + (i === state.veh ? ' active' : '');
+    b.textContent = v.name.split(' ')[0];
+    b.onclick = () => { state.veh = i; buildCar(); renderControls(); };
+    vr.appendChild(b);
+  });
+  const sr = document.getElementById('swatch-row'); sr.innerHTML = '';
+  SWATCHES.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'swatch' + (c === state.color ? ' active' : '');
+    b.style.background = c;
+    b.onclick = () => { state.color = c; updateMaterial(); renderControls(); };
+    sr.appendChild(b);
+  });
+  const fr = document.getElementById('finish-row'); fr.innerHTML = '';
+  FINISHES.forEach(f => {
+    const b = document.createElement('button');
+    b.className = 'pill' + (f.id === state.finish ? ' active' : '');
+    b.textContent = f.id;
+    b.onclick = () => { state.finish = f.id; updateMaterial(); renderControls(); };
+    fr.appendChild(b);
+  });
+  const lt = document.getElementById('light-tabs'); lt.innerHTML = '';
+  LIGHTS.forEach(L => {
+    const b = document.createElement('button');
+    b.className = 'pill' + (L.id === state.light ? ' active' : '');
+    b.textContent = L.id;
+    b.onclick = () => { state.light = L.id; updateLighting(); renderControls(); };
+    lt.appendChild(b);
+  });
+}
+
+document.getElementById('wear-slider').addEventListener('input', e => {
+  state.wear = Number(e.target.value);
+  document.getElementById('wear-val').textContent = state.wear + '%';
+  updateMaterial();
+});
+document.getElementById('btn-spin').addEventListener('click', e => {
+  state.spin = !state.spin;
+  e.target.textContent = 'Auto-Orbit: ' + (state.spin ? 'ON' : 'OFF');
+  e.target.classList.toggle('active', state.spin);
+});
+document.getElementById('btn-reset').addEventListener('click', () => { yaw = 0.65; pitch = 0.26; dist = 8.4; });
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'q' || e.key === 'Q') { state.veh = (state.veh + VEHICLES.length - 1) % VEHICLES.length; buildCar(); renderControls(); }
+  if (e.key === 'e' || e.key === 'E') { state.veh = (state.veh + 1) % VEHICLES.length; buildCar(); renderControls(); }
+  if (e.key === 'F1') { e.preventDefault(); try { window.parent.postMessage({ type: 'eod:toggleDock' }, '*'); } catch(err) {} }
+});
+
+window.addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+buildCar(); updateMaterial(); updateLighting(); renderControls();
+
+let lastTs = performance.now(), frames = 0, fpsLast = lastTs;
+const hintEl = document.querySelector('.hint-box');
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min((now - lastTs) / 1000, 0.1);
+  lastTs = now;
+  frames++;
+  if (now - fpsLast >= 500) {
+    const hz = Math.round(frames * 1000 / (now - fpsLast));
+    if (hintEl) hintEl.innerHTML = `<b>${hz} Hz</b> Native · <b>Drag</b> Orbit 360° · <b>Scroll</b> Zoom · <b>Q/E</b> Vehicle`;
+    frames = 0; fpsLast = now;
+  }
+  if (state.spin && !dragging) yaw += 0.27 * dt; // 0.27 rad/s independent of 60/120/144/240Hz
+  camera.position.set(
+    Math.sin(yaw) * Math.cos(pitch) * dist,
+    Math.sin(pitch) * dist + 0.8,
+    Math.cos(yaw) * Math.cos(pitch) * dist
+  );
+  camera.lookAt(0, 0.9, 0);
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

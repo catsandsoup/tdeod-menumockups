@@ -1,0 +1,1202 @@
+{
+ "schema": 1,
+ "mirrors": [
+  "https://github.com/catsandsoup/eod-mods/releases/download/files/",
+  "https://catsandsoup.github.io/eod-mods/files/",
+  "https://raw.githubusercontent.com/catsandsoup/eod-mods/main/files/"
+ ],
+ "mods": [
+  {
+   "id": "3d803e9548f55962259b12c7e3d86910",
+   "kind": "track",
+   "title": "Anoka City Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "North Carolina. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/3d803e9548f55962259b12c7e3d86910/hero.jpg",
+    "sha256": "36744126fe74e8040058f7d68eb375b774d679605d3724db938ccdd90896f32e"
+   },
+   "tile": {
+    "file": "art/3d803e9548f55962259b12c7e3d86910/tile.jpg",
+    "sha256": "ef0e197677ef813f3107d7e66a3cbd1f4bffcd730fdb4d040dc6ed230c3b9b95"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "3d803e9548f55962259b12c7e3d86910-v3.eodmod",
+     "sha256": "cf784156bbcee2fa3ce390d6e1d1190a9d2fdec278130533f7387bab7e42b2ee",
+     "size": 6634496
+    }
+   ]
+  },
+  {
+   "id": "44335c05bc13b5e3fa9249dbc6875785",
+   "kind": "track",
+   "title": "Atlanta Motor Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Hampton, Georgia. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/44335c05bc13b5e3fa9249dbc6875785/hero.jpg",
+    "sha256": "abbabc6d63ef657027872421df5098e6dbac119886fe5acb13edcb045a7b0d9a"
+   },
+   "tile": {
+    "file": "art/44335c05bc13b5e3fa9249dbc6875785/tile.jpg",
+    "sha256": "67b89fd65fb04f7e17d6d1c6912f59b82f6403481fafea878f31c81d2d0140af"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "44335c05bc13b5e3fa9249dbc6875785-v3.eodmod",
+     "sha256": "24e3c412febc7cb562a54c884d19a0b02f73cdfaf9cb409313add166522301d3",
+     "size": 7142400
+    }
+   ]
+  },
+  {
+   "id": "5f79a6c88c30010bf2302b092896b534",
+   "kind": "track",
+   "title": "Baxter Fairgrounds Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "North Carolina. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/5f79a6c88c30010bf2302b092896b534/hero.jpg",
+    "sha256": "336db270cfae768ce4966e934f0ea643123944f1948c8d66731b14f5f8a9df1e"
+   },
+   "tile": {
+    "file": "art/5f79a6c88c30010bf2302b092896b534/tile.jpg",
+    "sha256": "595572beb7429bf262956548c2d6d64f72aeee034959317d0c1b41c7d1bcbe89"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "5f79a6c88c30010bf2302b092896b534-v3.eodmod",
+     "sha256": "6fc2c6b3173b58cb11a52adf6bfe35ebee995d10e7fd3f4fc3cb69e56d065b26",
+     "size": 6083584
+    }
+   ]
+  },
+  {
+   "id": "f566c9115dbb117c31f96fd5e65f068e",
+   "kind": "track",
+   "title": "Kingsfield Raceway (NASCAR)",
+   "author": "Monty",
+   "summary": "South Carolina. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/f566c9115dbb117c31f96fd5e65f068e/hero.jpg",
+    "sha256": "ec90fc9a11f5eb877b01f28a5c07362f30a76c177287153afb8a93b56db8a6be"
+   },
+   "tile": {
+    "file": "art/f566c9115dbb117c31f96fd5e65f068e/tile.jpg",
+    "sha256": "3f82b8d685823fe88ae169839b367fa30e8d3bc6104a311f47c2e8040e479cb7"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "f566c9115dbb117c31f96fd5e65f068e-v3.eodmod",
+     "sha256": "32db859006215208d44f0d8bcfc39b0e3ea104edca88d6d788ac5d334e19f79b",
+     "size": 5471232
+    }
+   ]
+  },
+  {
+   "id": "ff95bb9d86879526d0f823fbb2fa6b1b",
+   "kind": "track",
+   "title": "Bristol Motor Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Bristol, Tennessee. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/ff95bb9d86879526d0f823fbb2fa6b1b/hero.jpg",
+    "sha256": "1bf902339e4242a0b7da3e6af8022af678d7b47bddfbb37eefbbbe0d0fd6bd6f"
+   },
+   "tile": {
+    "file": "art/ff95bb9d86879526d0f823fbb2fa6b1b/tile.jpg",
+    "sha256": "634ed2bd4af92dce18d123435bb2f71bcfa83a1942b3322730951bbcad9fd3c1"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "ff95bb9d86879526d0f823fbb2fa6b1b-v3.eodmod",
+     "sha256": "a38f6d65bc952dcd8aa845b29e2e343f165f2d53fef02692ce152f5f2bd0c760",
+     "size": 6775808
+    }
+   ]
+  },
+  {
+   "id": "a356d6a88c59980def7665bfeebfc31b",
+   "kind": "track",
+   "title": "California Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Fontana, California. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/a356d6a88c59980def7665bfeebfc31b/hero.jpg",
+    "sha256": "d66a3056e7c04ae1e6831453dbc2dc19184ab983575c87cff8c95c5aa0dfe240"
+   },
+   "tile": {
+    "file": "art/a356d6a88c59980def7665bfeebfc31b/tile.jpg",
+    "sha256": "08e67c892fce314b6225a222ce473fecc78c96ae41b6eb5818aa5e3c15385ca4"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "a356d6a88c59980def7665bfeebfc31b-v3.eodmod",
+     "sha256": "875e0da5ac43038e18dcedab479b56811ea722e8b4442d360227586749795acf",
+     "size": 7396352
+    }
+   ]
+  },
+  {
+   "id": "750424a3fe412cb2d20695febdff551c",
+   "kind": "track",
+   "title": "Crystal Lake Raceway (NASCAR)",
+   "author": "Monty",
+   "summary": "Massachusetts. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/750424a3fe412cb2d20695febdff551c/hero.jpg",
+    "sha256": "7b51326c2e5947cfc49a6bce765c00cf2ef89e0e217af54e0eaef482948667f3"
+   },
+   "tile": {
+    "file": "art/750424a3fe412cb2d20695febdff551c/tile.jpg",
+    "sha256": "267f6a74ff13da6ddd5527a1d3bace0f92ec60cd27f982298127fc3cd6e7f602"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "750424a3fe412cb2d20695febdff551c-v3.eodmod",
+     "sha256": "3a5e88a6367b0b9c9d13e0961d00f60392a4ea8e7b6ec5b567e42882db0bbd96",
+     "size": 5864448
+    }
+   ]
+  },
+  {
+   "id": "baec0b87864461ff751013f59043b6f9",
+   "kind": "track",
+   "title": "Lowe's Motor Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Concord, North Carolina. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/baec0b87864461ff751013f59043b6f9/hero.jpg",
+    "sha256": "cd2be0ec5d4c8514ce810e44415f54342ef0e5cc0b3b48fd9bdfb94b717ddd54"
+   },
+   "tile": {
+    "file": "art/baec0b87864461ff751013f59043b6f9/tile.jpg",
+    "sha256": "f09926b447364a27d55dc5a31ee899ebeb50a65b1c12ce4faa52c24cae814a4a"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "baec0b87864461ff751013f59043b6f9-v3.eodmod",
+     "sha256": "d2999648a766b191f4cf9e0465edde2177897e991815bbad313f0b931acc55cd",
+     "size": 7947264
+    }
+   ]
+  },
+  {
+   "id": "7e54a4fcf358fda8d391cbc35420af6c",
+   "kind": "track",
+   "title": "Darlington Raceway (NASCAR)",
+   "author": "Monty",
+   "summary": "Darlington, South Carolina. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/7e54a4fcf358fda8d391cbc35420af6c/hero.jpg",
+    "sha256": "b48e7fa2c62c385dd6e43e81478dd23f2b8452860ed13bc92ec8cd442916b759"
+   },
+   "tile": {
+    "file": "art/7e54a4fcf358fda8d391cbc35420af6c/tile.jpg",
+    "sha256": "43c6914d181b1bee4c4825ab639a45b7622525c53155edc91d73a91ca238fb47"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "7e54a4fcf358fda8d391cbc35420af6c-v3.eodmod",
+     "sha256": "422dda35ef36ed91e511db9bdfdad17acd5046e9f39c41353d99d38495e839a5",
+     "size": 6730752
+    }
+   ]
+  },
+  {
+   "id": "19030462a24bcdf42e7b27aed0fd7415",
+   "kind": "track",
+   "title": "Daytona International Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Daytona Beach, Florida. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/19030462a24bcdf42e7b27aed0fd7415/hero.jpg",
+    "sha256": "3607748fc4a568217238a905912ffb73d701f235511936f7b205361a25479587"
+   },
+   "tile": {
+    "file": "art/19030462a24bcdf42e7b27aed0fd7415/tile.jpg",
+    "sha256": "8df1ce223169717fe7c0ae04220b187363c36fc08e9f07d53b0f20cc4a1cacb2"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "19030462a24bcdf42e7b27aed0fd7415-v3.eodmod",
+     "sha256": "72fd936a37cba4bbc09d5390ddf848653be8ec8a35fe6c13240c0394d0c92947",
+     "size": 7705600
+    }
+   ]
+  },
+  {
+   "id": "e407d6ebd850aae002400e524616c8b4",
+   "kind": "track",
+   "title": "Dennison Speedrome (NASCAR)",
+   "author": "Monty",
+   "summary": "Massachusetts. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/e407d6ebd850aae002400e524616c8b4/hero.jpg",
+    "sha256": "7409acd063115d6bce9e5f347c6b466ce519c086a951019ba6be51ccea04762d"
+   },
+   "tile": {
+    "file": "art/e407d6ebd850aae002400e524616c8b4/tile.jpg",
+    "sha256": "74060d3dd87b55cdc64cee9b7b5633d82621860dd1340f470bfe3fb0b70514c0"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "e407d6ebd850aae002400e524616c8b4-v3.eodmod",
+     "sha256": "dcaa31ef37dad24b7daea6c030e3347d2acb99935aa269ebf3b2155cec655662",
+     "size": 5610496
+    }
+   ]
+  },
+  {
+   "id": "2750c3c43cafe3f2ecb59bc93c6120e8",
+   "kind": "track",
+   "title": "Dover International Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Dover, Delaware. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/2750c3c43cafe3f2ecb59bc93c6120e8/hero.jpg",
+    "sha256": "61aef12244e107a46b37e5c3e448a326b09e4436c6cd11dbf035003262a4e474"
+   },
+   "tile": {
+    "file": "art/2750c3c43cafe3f2ecb59bc93c6120e8/tile.jpg",
+    "sha256": "2506b3b08b2383c7c4741c9808ad48f9e96a5a37411f45776d80b8191f65df5f"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "2750c3c43cafe3f2ecb59bc93c6120e8-v3.eodmod",
+     "sha256": "5749fbd0c421bb4e78a272f3506cbfb64a42aee2dd5bc8479eebf0048865507a",
+     "size": 6714368
+    }
+   ]
+  },
+  {
+   "id": "585dfab075e6997a2a6730f9a7205e7e",
+   "kind": "track",
+   "title": "Dundas County Fairgrounds (NASCAR)",
+   "author": "Monty",
+   "summary": "North Carolina. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/585dfab075e6997a2a6730f9a7205e7e/hero.jpg",
+    "sha256": "f243f709ce49caabe55f8ae5b1d30fcf5804850422608cc98f4ccacc1c2fb2c2"
+   },
+   "tile": {
+    "file": "art/585dfab075e6997a2a6730f9a7205e7e/tile.jpg",
+    "sha256": "e0d151a17b9fb53f5df5e2b1dc64a50006bc731e2d417d7f54ff4696d04e66ad"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "585dfab075e6997a2a6730f9a7205e7e-v3.eodmod",
+     "sha256": "76972e7d9c8bde7f6d709fe682db976a23f1a4791fe4016624ac2760cddd3177",
+     "size": 5962752
+    }
+   ]
+  },
+  {
+   "id": "5b0d238991c29b314beef8811177dfde",
+   "kind": "track",
+   "title": "Eagan Speedbowl (NASCAR)",
+   "author": "Monty",
+   "summary": "North Carolina. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/5b0d238991c29b314beef8811177dfde/hero.jpg",
+    "sha256": "b2462675555c6eb5d6cf1647596a2fa031580e9838ab1e2f694b9ce98894b092"
+   },
+   "tile": {
+    "file": "art/5b0d238991c29b314beef8811177dfde/tile.jpg",
+    "sha256": "906aea4571f41a0f470ceea3f7c285db1403349a8372c5516e5be0e2d97ca785"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "5b0d238991c29b314beef8811177dfde-v3.eodmod",
+     "sha256": "7a5ea7c041c5800feecb6d7c4034a7f124eace277041551f411e0a9f52d91a71",
+     "size": 6087680
+    }
+   ]
+  },
+  {
+   "id": "f0dd38a08c6e29b35d71c5f93ed9a773",
+   "kind": "track",
+   "title": "Hastings Motorsports Park (NASCAR)",
+   "author": "Monty",
+   "summary": "North Carolina. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/f0dd38a08c6e29b35d71c5f93ed9a773/hero.jpg",
+    "sha256": "f23d53e21f650bc80baa7b3240ec2427c3cf6c0a0a53d539865fd3a41689a2ab"
+   },
+   "tile": {
+    "file": "art/f0dd38a08c6e29b35d71c5f93ed9a773/tile.jpg",
+    "sha256": "a11b5231f55d46f5010d2a5b3b906916a28426e212acf41b8249e653b82384cd"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "f0dd38a08c6e29b35d71c5f93ed9a773-v3.eodmod",
+     "sha256": "b047f0721cb50a34f424c5581f90e65c3ec2056c931b9b5fb08a8f00504e7fff",
+     "size": 5463040
+    }
+   ]
+  },
+  {
+   "id": "9aa93464dad9d005b5a60bc2ddf7b435",
+   "kind": "track",
+   "title": "Kansas Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Kansas City, Kansas. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/9aa93464dad9d005b5a60bc2ddf7b435/hero.jpg",
+    "sha256": "a2bfbcbbb85d0a964617aa3085064d28dfcdb77163af2f5a1f652deea5f5f504"
+   },
+   "tile": {
+    "file": "art/9aa93464dad9d005b5a60bc2ddf7b435/tile.jpg",
+    "sha256": "740cbe0e715abe8ee420a7980380d8109bbdaad5875a4ec24c8ad4fdbb61f5d2"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "9aa93464dad9d005b5a60bc2ddf7b435-v3.eodmod",
+     "sha256": "2de0894736683245234f837ffe66e4e60ea1a7c3d21386fb3d24611da4de9993",
+     "size": 6773760
+    }
+   ]
+  },
+  {
+   "id": "5ea138ecd51bd49cbd47a53cb5838bb0",
+   "kind": "track",
+   "title": "Kenyon Valley Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "North Carolina. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/5ea138ecd51bd49cbd47a53cb5838bb0/hero.jpg",
+    "sha256": "6f8314a1b3db87a256e4bcff09b1de12af2accfa4373dd23161022664dc80193"
+   },
+   "tile": {
+    "file": "art/5ea138ecd51bd49cbd47a53cb5838bb0/tile.jpg",
+    "sha256": "2e503cb9de6ab1d77ed44794fe9927198c13f21a0e23e6d3c5ab9a714c5981a4"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "5ea138ecd51bd49cbd47a53cb5838bb0-v3.eodmod",
+     "sha256": "999d54c49351f9f3bd4d7e7eddf6b582dd278f083d2a23e8665cb973eacc072d",
+     "size": 5700608
+    }
+   ]
+  },
+  {
+   "id": "59405b396805e06399d95d1abb4ccb1f",
+   "kind": "track",
+   "title": "Las Vegas Motor Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Las Vegas, Nevada. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/59405b396805e06399d95d1abb4ccb1f/hero.jpg",
+    "sha256": "03fd60df0545fcba5add5fbad8cf416e48e07d845c665c25d5782601b362f71c"
+   },
+   "tile": {
+    "file": "art/59405b396805e06399d95d1abb4ccb1f/tile.jpg",
+    "sha256": "d45a15891cb3ec647a369a4b453d4984639a018faed3269ed65f3a6726a4773c"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "59405b396805e06399d95d1abb4ccb1f-v3.eodmod",
+     "sha256": "619c3ab096eb0c4a1ee669d7799620d9cf3f44466ae490047923e6f19d37e86d",
+     "size": 7023616
+    }
+   ]
+  },
+  {
+   "id": "0c78d23e16633757e830d437ae6d2ab9",
+   "kind": "track",
+   "title": "Mankato Raceway (NASCAR)",
+   "author": "Monty",
+   "summary": "Massachusetts. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/0c78d23e16633757e830d437ae6d2ab9/hero.jpg",
+    "sha256": "39d740386fced7634a0a2b546d8b61bbb18045b0ad62db115d56c06ccfede2ce"
+   },
+   "tile": {
+    "file": "art/0c78d23e16633757e830d437ae6d2ab9/tile.jpg",
+    "sha256": "23f25ce15b919eba0c37c210b59d7fa161a156e1a9d8bc20d78879f8ed88ff38"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "0c78d23e16633757e830d437ae6d2ab9-v3.eodmod",
+     "sha256": "6d6b1b1d74a0ed70ccec4ba5850d8c5d9af81e3cbfb5ab30fb7f506c8b163e53",
+     "size": 7037952
+    }
+   ]
+  },
+  {
+   "id": "2dba7534e1e68dc27111379627554504",
+   "kind": "track",
+   "title": "Martinsville Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Martinsville, Virginia. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/2dba7534e1e68dc27111379627554504/hero.jpg",
+    "sha256": "1fffe437940072243b91f0092cfb9a6f8df431f212a1b4f918bc437625a451bf"
+   },
+   "tile": {
+    "file": "art/2dba7534e1e68dc27111379627554504/tile.jpg",
+    "sha256": "8b39ade75bfdfe7fac1b677716a7512f381a4f905b3ea89c9d744b76ea43a27f"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "2dba7534e1e68dc27111379627554504-v3.eodmod",
+     "sha256": "dce9e54649b6f17177c2b8e7adcd345035dd48ab9573d1a6924cd2d2f79abc63",
+     "size": 6302720
+    }
+   ]
+  },
+  {
+   "id": "ff095d946d565ab9c9f4cdccfcb39a65",
+   "kind": "track",
+   "title": "Homestead-Miami Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Homestead, Florida. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/ff095d946d565ab9c9f4cdccfcb39a65/hero.jpg",
+    "sha256": "1e798f6a86fa8c9fb104540e587a1cc6cdd7251d5154014d839d285359df756d"
+   },
+   "tile": {
+    "file": "art/ff095d946d565ab9c9f4cdccfcb39a65/tile.jpg",
+    "sha256": "5b122f05f2c3c9df4dfaa497248e7ff0dccf506d92f71a6de9956e6ec9c9a803"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "ff095d946d565ab9c9f4cdccfcb39a65-v3.eodmod",
+     "sha256": "9186041c73362149ce10f6e1971a882cc324b282460c0373d8c960068abda25c",
+     "size": 6804480
+    }
+   ]
+  },
+  {
+   "id": "03be86f6328303d40f9f1cef9de713ae",
+   "kind": "track",
+   "title": "Michigan International Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Brooklyn, Michigan. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/03be86f6328303d40f9f1cef9de713ae/hero.jpg",
+    "sha256": "4eb68e16225d5c195cfb86f3e382fbb6bff727d4832d3aa3f43f9df29fad3bed"
+   },
+   "tile": {
+    "file": "art/03be86f6328303d40f9f1cef9de713ae/tile.jpg",
+    "sha256": "0ee4d55a89671fbc276631e6dc62d50e8192128a0db9265b5fa10c757096aec1"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "03be86f6328303d40f9f1cef9de713ae-v3.eodmod",
+     "sha256": "972bf0d9b4c30448e3ca52e7623b6fa608b105fc6a3a96b8ee36d1796da8205a",
+     "size": 7345152
+    }
+   ]
+  },
+  {
+   "id": "7796bfc1ee00c475fc917eec15e85169",
+   "kind": "track",
+   "title": "New Hampshire International Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Loudon, New Hampshire. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/7796bfc1ee00c475fc917eec15e85169/hero.jpg",
+    "sha256": "0dfa4982d6417a5c11eac4129359a56ec0c03923c0fd825c6f69bba31ac113d0"
+   },
+   "tile": {
+    "file": "art/7796bfc1ee00c475fc917eec15e85169/tile.jpg",
+    "sha256": "e7566f0fb3fc309d66976874263466acaf9e13ae6507d11753f1e9e672d0803f"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "7796bfc1ee00c475fc917eec15e85169-v3.eodmod",
+     "sha256": "999d001ce198b3fb5c350d7446c56bfb4d1d97fa27a7723e00cbefa22beb7357",
+     "size": 6822912
+    }
+   ]
+  },
+  {
+   "id": "56ed3ab772ccb9bfaa51fa1658d9b47b",
+   "kind": "track",
+   "title": "North Carolina Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Rockingham, North Carolina. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/56ed3ab772ccb9bfaa51fa1658d9b47b/hero.jpg",
+    "sha256": "95ecc55d997f0a965d3a5acae4216ccdef658b395b6b5e8afaf0c0ab75698423"
+   },
+   "tile": {
+    "file": "art/56ed3ab772ccb9bfaa51fa1658d9b47b/tile.jpg",
+    "sha256": "d3cdf5d98ab0c0d327addf7fcdf860ed9da9590eec83c3ce35b48831f8a8178c"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "56ed3ab772ccb9bfaa51fa1658d9b47b-v3.eodmod",
+     "sha256": "ebfd93d44da621ca410c5bd733ab134fe859c0952f2796e95ccf6aa1fbecea9a",
+     "size": 6745088
+    }
+   ]
+  },
+  {
+   "id": "009e2b89dca0b59c41bc01be88a48d53",
+   "kind": "track",
+   "title": "Phoenix International Raceway (NASCAR)",
+   "author": "Monty",
+   "summary": "Phoenix, Arizona. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/009e2b89dca0b59c41bc01be88a48d53/hero.jpg",
+    "sha256": "302d99cd6a6f101b0ff98c10a4ea5624c6d7b45407a1b7da920e248e13a77193"
+   },
+   "tile": {
+    "file": "art/009e2b89dca0b59c41bc01be88a48d53/tile.jpg",
+    "sha256": "5e24bf0fb313554d5421fb5c7cda6984bed1f3ae12e79f52dec3aa6099bdf6c3"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "009e2b89dca0b59c41bc01be88a48d53-v3.eodmod",
+     "sha256": "a09cdcc16c12763dc901e520c0d449fef0e8069741286ef5e5fab55b88f3b0d0",
+     "size": 6597632
+    }
+   ]
+  },
+  {
+   "id": "32ebb943b3a6bfeacdb880f15c974ff1",
+   "kind": "track",
+   "title": "Richmond International Raceway (NASCAR)",
+   "author": "Monty",
+   "summary": "Richmond, Virginia. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/32ebb943b3a6bfeacdb880f15c974ff1/hero.jpg",
+    "sha256": "0ef5873318b01f65fa7a7f2e6c143832399247362a6c164df9d329f38b7b9cad"
+   },
+   "tile": {
+    "file": "art/32ebb943b3a6bfeacdb880f15c974ff1/tile.jpg",
+    "sha256": "9faa3afd5322133fe5cb80d98180bd061542dc306f56aca99be18e2c445c0bb0"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "32ebb943b3a6bfeacdb880f15c974ff1-v3.eodmod",
+     "sha256": "2c15c3ccfb09b062770c82e937127be3d5e6d00feba89c471bf116a7ff3a3efa",
+     "size": 7744512
+    }
+   ]
+  },
+  {
+   "id": "75bfa42d13fb735d5bea11922a0c97cf",
+   "kind": "track",
+   "title": "Infineon Raceway (NASCAR)",
+   "author": "Monty",
+   "summary": "Sonoma, California. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/75bfa42d13fb735d5bea11922a0c97cf/hero.jpg",
+    "sha256": "af9423617fdcc8264d23ce4ba3eac1f3260e03b3a1a2ebfb2676caf59cbe3fb7"
+   },
+   "tile": {
+    "file": "art/75bfa42d13fb735d5bea11922a0c97cf/tile.jpg",
+    "sha256": "0adc964e6c06acb39e9d28ec320788d02c9732e1fd770af182ed300d723082b7"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "75bfa42d13fb735d5bea11922a0c97cf-v3.eodmod",
+     "sha256": "8113aedfa742f316fa659b33e5b42ff5079198e2f3566171b4b45f68ce77a2ba",
+     "size": 8250368
+    }
+   ]
+  },
+  {
+   "id": "269544521c1e7eec44233d7ce6f07c29",
+   "kind": "track",
+   "title": "Elk River Raceway (NASCAR)",
+   "author": "Monty",
+   "summary": "Pennsylvania. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/269544521c1e7eec44233d7ce6f07c29/hero.jpg",
+    "sha256": "210b5b6d76d49df78938e640b2cb72025da201038435d680c5a9808b0751551e"
+   },
+   "tile": {
+    "file": "art/269544521c1e7eec44233d7ce6f07c29/tile.jpg",
+    "sha256": "9d965ffc68aaf716f6f6b1a27ece7638f6c4bacbc37fd87e32629aff370a905f"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "269544521c1e7eec44233d7ce6f07c29-v3.eodmod",
+     "sha256": "6afeb635c50e86acbc7f8a8c9c46880a38182bb43e06318d47b41a58cf6d1ffd",
+     "size": 7756800
+    }
+   ]
+  },
+  {
+   "id": "ada3ec4e9e7abb60fdaea8e0d9a1862a",
+   "kind": "track",
+   "title": "Talladega Superspeedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Talladega, Alabama. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/ada3ec4e9e7abb60fdaea8e0d9a1862a/hero.jpg",
+    "sha256": "9a1ff1050d1a1f28e3ff1ab90dad8d224c8a72784477e1eaca8fe3b476e98ad7"
+   },
+   "tile": {
+    "file": "art/ada3ec4e9e7abb60fdaea8e0d9a1862a/tile.jpg",
+    "sha256": "1b24ca5999bd8482a2b7911f8203ab34a43f7299608f957e3094125f5ea9e12c"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "ada3ec4e9e7abb60fdaea8e0d9a1862a-v3.eodmod",
+     "sha256": "0859a0c2fa1a40ef8546b7e6d1dbde72fc2ce142cb5f35d820f25e9d2d2be1e6",
+     "size": 7586816
+    }
+   ]
+  },
+  {
+   "id": "8307bb639bea8b97dae1c4a15570f0d5",
+   "kind": "track",
+   "title": "Texas Motor Speedway (NASCAR)",
+   "author": "Monty",
+   "summary": "Fort Worth, Texas. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/8307bb639bea8b97dae1c4a15570f0d5/hero.jpg",
+    "sha256": "e10963c04190c657ee65be2f0800710b2b9a5f79e608c873e8c1d88b8b58ec34"
+   },
+   "tile": {
+    "file": "art/8307bb639bea8b97dae1c4a15570f0d5/tile.jpg",
+    "sha256": "57a453eb9987e66f4fced8caf76249cccdab8975e7d4029a981571f77ec6145e"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "8307bb639bea8b97dae1c4a15570f0d5-v3.eodmod",
+     "sha256": "53186558154b0e6492749a1011bc2450b48e4e4cf04f77bed64c803ba7ff7169",
+     "size": 7226368
+    }
+   ]
+  },
+  {
+   "id": "0155a71ad5836be54534bf942c24b4dd",
+   "kind": "track",
+   "title": "Watkins Glen International (NASCAR)",
+   "author": "Monty",
+   "summary": "Watkins Glen, New York. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/0155a71ad5836be54534bf942c24b4dd/hero.jpg",
+    "sha256": "a8c7e793b0c4fc889ae37ea025b364f5a16181302839fd061597453402b423fd"
+   },
+   "tile": {
+    "file": "art/0155a71ad5836be54534bf942c24b4dd/tile.jpg",
+    "sha256": "b9e2410ef11645a68b6da609d19cc64400fe623d054500d3d308685689357db1"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "0155a71ad5836be54534bf942c24b4dd-v3.eodmod",
+     "sha256": "e95ecf3b543f6e7a0dde2f6d32fad10143a3c728b067cf88ba4fe8e9010a81ec",
+     "size": 8287232
+    }
+   ]
+  },
+  {
+   "id": "b7e36275e06c34ef2cb429842334c408",
+   "kind": "track",
+   "title": "Welch Valley Racing Complex (NASCAR)",
+   "author": "Monty",
+   "summary": "New York. The full track from NASCAR: Dirt to Daytona, with its racing line and scenery.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/b7e36275e06c34ef2cb429842334c408/hero.jpg",
+    "sha256": "625d82f6e3ff64b6f5a3761e21adfe52bf7bec0178d649fb9c5215cdba5ad8a6"
+   },
+   "tile": {
+    "file": "art/b7e36275e06c34ef2cb429842334c408/tile.jpg",
+    "sha256": "d20f444a97c14ac4bf88434f362497f43b2659771a08fa145b80b71102d9c3d8"
+   },
+   "versions": [
+    {
+     "version": 3,
+     "date": "2026-12-24",
+     "note": "First release online: racing line, scenery and every race mode.",
+     "file": "b7e36275e06c34ef2cb429842334c408-v3.eodmod",
+     "sha256": "4984ac080f063bf6bc8d0355699700c52c0d97fea614b9df580e8a6b669a563c",
+     "size": 8985600
+    }
+   ]
+  },
+  {
+   "id": "48f55a55e9fb12e82e442c324d0215b9",
+   "kind": "car",
+   "title": "NASCAR Cup cars",
+   "author": "Monty",
+   "summary": "Fastest of the set. Four makes, 45 paint schemes. Made for tarmac, poor on dirt.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/48f55a55e9fb12e82e442c324d0215b9/hero.jpg",
+    "sha256": "e14705cc6e32ac7b8fb680799fa6b181424af3657050a96273336a3247efa3da"
+   },
+   "tile": {
+    "file": "art/48f55a55e9fb12e82e442c324d0215b9/tile.jpg",
+    "sha256": "0a7850e64372a008d8926b52a419481a1e53434e76b36c412bb5703feb9c66c1"
+   },
+   "versions": [
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "note": "First release online: every paint scheme, with its own engine sound, handling and damage.",
+     "file": "48f55a55e9fb12e82e442c324d0215b9-v2.eodmod",
+     "sha256": "4ad555bbcab29b9a42ad9e281a4de12836685479667b0fd5c348e7f581357ba9",
+     "size": 14848000
+    }
+   ]
+  },
+  {
+   "id": "4c378643fb2c639779cb03f0aeddab2b",
+   "kind": "car",
+   "title": "NASCAR Hobby Stocks",
+   "author": "Monty",
+   "summary": "Short-track sedans, 21 paint schemes. Slower but sturdy, and made for dirt.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/4c378643fb2c639779cb03f0aeddab2b/hero.jpg",
+    "sha256": "f10eba36360687e91cd07affdf19b316a5d797813d4069edb5114f783c09f11e"
+   },
+   "tile": {
+    "file": "art/4c378643fb2c639779cb03f0aeddab2b/tile.jpg",
+    "sha256": "784c70b81da4b997e50f547a0104760012444003b1c39c8d4819e5e3e48e8e26"
+   },
+   "versions": [
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "note": "First release online: every paint scheme, with its own engine sound, handling and damage.",
+     "file": "4c378643fb2c639779cb03f0aeddab2b-v2.eodmod",
+     "sha256": "4fc3674a2e278509cf43cdce0aaf0533c235bbd50935b5759e0a4ddb1549a10e",
+     "size": 6844416
+    }
+   ]
+  },
+  {
+   "id": "977a7d6cea727e28f430a279423adad9",
+   "kind": "car",
+   "title": "NASCAR Modifieds",
+   "author": "Monty",
+   "summary": "Open-wheel racers, 21 paint schemes. Best handling, easily broken. Made for tarmac.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/977a7d6cea727e28f430a279423adad9/hero.jpg",
+    "sha256": "2fe05dccf19e74b66f935dac55e350719187b5f29711cbbf480c9d343d4361bc"
+   },
+   "tile": {
+    "file": "art/977a7d6cea727e28f430a279423adad9/tile.jpg",
+    "sha256": "6400f9b4640aee83ef127a96513191a8f80864c651f0d264c6b7cb35474c2f66"
+   },
+   "versions": [
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "note": "First release online: every paint scheme, with its own engine sound, handling and damage.",
+     "file": "977a7d6cea727e28f430a279423adad9-v2.eodmod",
+     "sha256": "1ef083158401ba1a00c2bb43029212fc2df5b66f955c735fd50a5a574c78d5e3",
+     "size": 6688768
+    }
+   ]
+  },
+  {
+   "id": "9313bd543dc0d9bfd7f1e6580973aee9",
+   "kind": "car",
+   "title": "NASCAR pace car",
+   "author": "Monty",
+   "summary": "The official pace car. Drive it and the computer drivers get one too. Made for tarmac.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/9313bd543dc0d9bfd7f1e6580973aee9/hero.jpg",
+    "sha256": "2f02ba44bb522e3e238ed1d731788a52ce424339129877bbd4f4a1472c0df460"
+   },
+   "tile": {
+    "file": "art/9313bd543dc0d9bfd7f1e6580973aee9/tile.jpg",
+    "sha256": "259f8aee730b9aef0a0b529e7081bb75fa74ec9c6b088e3f58fd926ffd0fecfe"
+   },
+   "versions": [
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "note": "First release online, with its own engine sound, handling and damage.",
+     "file": "9313bd543dc0d9bfd7f1e6580973aee9-v2.eodmod",
+     "sha256": "b1311bca76bdffcbc2a789786572f0ad09ea2715d008b5eea249eb6dbe1c4a7c",
+     "size": 1892352
+    }
+   ]
+  },
+  {
+   "id": "5366fc8c1f1e078f5e36545f4d81d095",
+   "kind": "car",
+   "title": "NASCAR Craftsman trucks",
+   "author": "Monty",
+   "summary": "Racing pickups, 37 paint schemes. Quick, and tougher than Cup cars. Made for tarmac.",
+   "updated": "2026-12-24",
+   "depends": [],
+   "hero": {
+    "file": "art/5366fc8c1f1e078f5e36545f4d81d095/hero.jpg",
+    "sha256": "162f3c77935d661d577d590caff2b2c7972d0f7bdadb8eec7eea7733a7b09f7d"
+   },
+   "tile": {
+    "file": "art/5366fc8c1f1e078f5e36545f4d81d095/tile.jpg",
+    "sha256": "2f34825e237a7c05e6f68d529d52c23b683f235c0b6c2a99764c1ed6e9c51806"
+   },
+   "versions": [
+    {
+     "version": 2,
+     "date": "2026-12-24",
+     "note": "First release online: every paint scheme, with its own engine sound, handling and damage.",
+     "file": "5366fc8c1f1e078f5e36545f4d81d095-v2.eodmod",
+     "sha256": "31f2f4f9933627e030aa13d3864e84053b5a4a00a8071f1a8c5412183e8fbdb9",
+     "size": 11780608
+    }
+   ]
+  },
+  {
+   "id": "6e66732d636172626f6e2d76696e796c",
+   "kind": "skin",
+   "title": "Need for Speed Carbon vinyls",
+   "author": "Electronic Arts artwork",
+   "summary": "All 661 vinyls from Need for Speed Carbon, for the Paint Shop. Non-commercial fan project; original artwork © Electronic Arts.",
+   "updated": "2026-12-26",
+   "depends": [],
+   "hero": {
+    "file": "art/6e66732d636172626f6e2d76696e796c/hero.jpg",
+    "sha256": "8f78e55030fdfd2bc816a3bc04236b524cdb9fd9e26db7e0ba0a4540816b11b6"
+   },
+   "tile": {
+    "file": "art/6e66732d636172626f6e2d76696e796c/tile.jpg",
+    "sha256": "f7bed9e7a0618eab1d1646ae96ab3dcde9916c98006f86910ab1300751e2c427"
+   },
+   "versions": [
+    {
+     "version": 100,
+     "date": "2026-12-26",
+     "note": "First release online: all 661 vinyls for the Paint Shop. Non-commercial fan project; original artwork © Electronic Arts.",
+     "file": "6e66732d636172626f6e2d76696e796c-v100.eodmod",
+     "sha256": "f2139efce70202089a1c773657021659bbd0b333cab01795319886997293d3f9",
+     "size": 4559872
+    }
+   ]
+  },
+  {
+   "id": "6e66732d636172626f6e2d7772617073",
+   "kind": "skin",
+   "title": "Carbon full-car wraps",
+   "author": "Electronic Arts artwork",
+   "summary": "All 87 full-car wraps, with the bosses, the crews and the M3 GTR, in the HD redraw from NFSC HD Vinyls v3.0. Non-commercial fan project; original artwork © Electronic Arts.",
+   "updated": "2026-12-26",
+   "depends": [],
+   "hero": {
+    "file": "art/6e66732d636172626f6e2d7772617073/hero.jpg",
+    "sha256": "4eb48044ac81b7905ff199daf74da4811fa8ea742b83d2e857f2c0ec85ee60d5"
+   },
+   "tile": {
+    "file": "art/6e66732d636172626f6e2d7772617073/tile.jpg",
+    "sha256": "ecdf7d7e84ef72d099efcb96fa9cb08842a40c37585477f36e0a05a2f0c7e530"
+   },
+   "versions": [
+    {
+     "version": 100,
+     "date": "2026-12-26",
+     "note": "First release online: all 87 HD full-car wraps, with bosses, crews and the M3 GTR. Non-commercial fan project; original artwork © Electronic Arts.",
+     "file": "6e66732d636172626f6e2d7772617073-v100.eodmod",
+     "sha256": "6b10fc100714cdddb0346af877247592facc0514609617fbc8194bb2f0819567",
+     "size": 62769152
+    }
+   ]
+  }
+ ],
+ "collections": [
+  {
+   "id": "nascar-tracks",
+   "title": "NASCAR tracks",
+   "tile": "All 32\nNASCAR tracks",
+   "summary": "Every track from NASCAR: Dirt to Daytona, from small dirt ovals to the superspeedways.",
+   "hero": {
+    "file": "art/ada3ec4e9e7abb60fdaea8e0d9a1862a/hero.jpg",
+    "sha256": "9a1ff1050d1a1f28e3ff1ab90dad8d224c8a72784477e1eaca8fe3b476e98ad7"
+   },
+   "mods": [
+    "3d803e9548f55962259b12c7e3d86910",
+    "44335c05bc13b5e3fa9249dbc6875785",
+    "5f79a6c88c30010bf2302b092896b534",
+    "ff95bb9d86879526d0f823fbb2fa6b1b",
+    "a356d6a88c59980def7665bfeebfc31b",
+    "750424a3fe412cb2d20695febdff551c",
+    "7e54a4fcf358fda8d391cbc35420af6c",
+    "19030462a24bcdf42e7b27aed0fd7415",
+    "e407d6ebd850aae002400e524616c8b4",
+    "2750c3c43cafe3f2ecb59bc93c6120e8",
+    "585dfab075e6997a2a6730f9a7205e7e",
+    "5b0d238991c29b314beef8811177dfde",
+    "269544521c1e7eec44233d7ce6f07c29",
+    "f0dd38a08c6e29b35d71c5f93ed9a773",
+    "ff095d946d565ab9c9f4cdccfcb39a65",
+    "75bfa42d13fb735d5bea11922a0c97cf",
+    "9aa93464dad9d005b5a60bc2ddf7b435",
+    "5ea138ecd51bd49cbd47a53cb5838bb0",
+    "f566c9115dbb117c31f96fd5e65f068e",
+    "59405b396805e06399d95d1abb4ccb1f",
+    "baec0b87864461ff751013f59043b6f9",
+    "0c78d23e16633757e830d437ae6d2ab9",
+    "2dba7534e1e68dc27111379627554504",
+    "03be86f6328303d40f9f1cef9de713ae",
+    "7796bfc1ee00c475fc917eec15e85169",
+    "56ed3ab772ccb9bfaa51fa1658d9b47b",
+    "009e2b89dca0b59c41bc01be88a48d53",
+    "32ebb943b3a6bfeacdb880f15c974ff1",
+    "ada3ec4e9e7abb60fdaea8e0d9a1862a",
+    "8307bb639bea8b97dae1c4a15570f0d5",
+    "0155a71ad5836be54534bf942c24b4dd",
+    "b7e36275e06c34ef2cb429842334c408"
+   ]
+  },
+  {
+   "id": "nascar-cars",
+   "title": "NASCAR cars",
+   "tile": "All the\nNASCAR cars",
+   "summary": "Every car from NASCAR: Dirt to Daytona: Cup cars, trucks, Modifieds, Hobby Stocks and the pace car.",
+   "hero": {
+    "file": "art/48f55a55e9fb12e82e442c324d0215b9/hero.jpg",
+    "sha256": "e14705cc6e32ac7b8fb680799fa6b181424af3657050a96273336a3247efa3da"
+   },
+   "mods": [
+    "48f55a55e9fb12e82e442c324d0215b9",
+    "5366fc8c1f1e078f5e36545f4d81d095",
+    "977a7d6cea727e28f430a279423adad9",
+    "4c378643fb2c639779cb03f0aeddab2b",
+    "9313bd543dc0d9bfd7f1e6580973aee9"
+   ]
+  },
+  {
+   "id": "nfs-carbon",
+   "title": "Need for Speed Carbon",
+   "tile": "NFS Carbon\nvinyls & wraps",
+   "summary": "All 661 vinyls and 87 HD full-car wraps from Need for Speed Carbon, for the Paint Shop. Non-commercial fan project; original artwork © Electronic Arts.",
+   "hero": {
+    "file": "art/6e66732d636172626f6e2d7772617073/hero.jpg",
+    "sha256": "4eb48044ac81b7905ff199daf74da4811fa8ea742b83d2e857f2c0ec85ee60d5"
+   },
+   "mods": [
+    "6e66732d636172626f6e2d76696e796c",
+    "6e66732d636172626f6e2d7772617073"
+   ]
+  }
+ ],
+ "shelves": [
+  {
+   "title": "Need for Speed Carbon",
+   "note": "Vinyls and full-car wraps for the Paint Shop",
+   "collection": "nfs-carbon",
+   "mods": [
+    "6e66732d636172626f6e2d76696e796c",
+    "6e66732d636172626f6e2d7772617073"
+   ]
+  },
+  {
+   "title": "NASCAR cars",
+   "note": "Four for tarmac, one for dirt",
+   "collection": "nascar-cars",
+   "mods": [
+    "48f55a55e9fb12e82e442c324d0215b9",
+    "5366fc8c1f1e078f5e36545f4d81d095",
+    "977a7d6cea727e28f430a279423adad9",
+    "4c378643fb2c639779cb03f0aeddab2b",
+    "9313bd543dc0d9bfd7f1e6580973aee9"
+   ]
+  },
+  {
+   "title": "NASCAR speedways",
+   "note": "Fast paved ovals",
+   "collection": "nascar-tracks",
+   "mods": [
+    "ada3ec4e9e7abb60fdaea8e0d9a1862a",
+    "19030462a24bcdf42e7b27aed0fd7415",
+    "ff95bb9d86879526d0f823fbb2fa6b1b",
+    "baec0b87864461ff751013f59043b6f9",
+    "8307bb639bea8b97dae1c4a15570f0d5",
+    "44335c05bc13b5e3fa9249dbc6875785",
+    "7e54a4fcf358fda8d391cbc35420af6c",
+    "2750c3c43cafe3f2ecb59bc93c6120e8"
+   ]
+  },
+  {
+   "title": "Dirt tracks",
+   "note": "Short, loose and rough",
+   "collection": "nascar-tracks",
+   "mods": [
+    "3d803e9548f55962259b12c7e3d86910",
+    "5f79a6c88c30010bf2302b092896b534",
+    "f566c9115dbb117c31f96fd5e65f068e",
+    "585dfab075e6997a2a6730f9a7205e7e",
+    "5b0d238991c29b314beef8811177dfde",
+    "f0dd38a08c6e29b35d71c5f93ed9a773",
+    "5ea138ecd51bd49cbd47a53cb5838bb0"
+   ]
+  },
+  {
+   "title": "Road courses",
+   "note": "Left and right turns",
+   "collection": "nascar-tracks",
+   "mods": [
+    "75bfa42d13fb735d5bea11922a0c97cf",
+    "0155a71ad5836be54534bf942c24b4dd",
+    "b7e36275e06c34ef2cb429842334c408"
+   ]
+  }
+ ]
+}

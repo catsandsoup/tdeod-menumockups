@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Drive: Eve of Destruction — Interactive Game UI Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+  :root {
+    --bg: #0b0e13; --surface: #131922; --surface-2: #1b2330;
+    --border: #2c3645; --amber: #ffab47; --amber-2: #f28f24;
+    --text: #f5f7fa; --muted: #98a4b5; --ok: #7be090;
+    --cd: "DIN Condensed", "Barlow Condensed", "Bahnschrift", "Arial Narrow", sans-serif;
+    --ui: "Inter", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--ui); touch-action: none; overscroll-behavior: none; }
+  #app, #stage-wrap, #stage { touch-action: none; overscroll-behavior: none; }
+  #app { display: flex; flex-direction: column; width: 100%; height: 100%; }
+  #stage-wrap { position: relative; flex: 1 1 auto; min-height: 0; background: #07090d; overflow: hidden; }
+  #stage { width: 100%; height: 100%; border: 0; display: block; background: #07090d; }
+  #loading-veil {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(11, 14, 19, 0.88); color: var(--amber);
+    font-family: var(--cd); font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase;
+    pointer-events: none; opacity: 0; transition: opacity 0.18s ease; z-index: 15;
+  }
+  #loading-veil.show { opacity: 1; }
+  #restore-pill {
+    position: fixed; right: 14px; bottom: 14px; z-index: 50; display: none;
+    align-items: center; gap: 8px; background: rgba(19, 25, 34, 0.92); color: var(--text);
+    border: 1px solid var(--amber); border-radius: 999px; padding: 7px 14px;
+    font-size: 12px; font-weight: 600; cursor: pointer; backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  body.dock-hidden #dock { display: none; }
+  body.dock-hidden #restore-pill { display: inline-flex; }
+
+  #dock { touch-action: manipulation; }
+  .mod-strip { touch-action: pan-x; }
+  #tour-panel, .modal-card { touch-action: pan-y; }
+  #dock {
+    flex: 0 0 auto; height: 48px;
+    background: linear-gradient(180deg, #161d28 0%, #0f141c 100%);
+    border-top: 1px solid var(--border); display: flex; align-items: center; gap: 8px;
+    padding: 0 12px; z-index: 30; user-select: none;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; padding-right: 8px; border-right: 1px solid var(--border); flex-shrink: 0; }
+  .brand-badge { background: var(--amber); color: #12161d; font-family: var(--cd); font-weight: 800; font-size: 15px; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 4px; }
+  .brand-title { font-family: var(--cd); font-size: 15px; letter-spacing: 0.08em; color: var(--text); text-transform: uppercase; white-space: nowrap; }
+  .mod-strip { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; }
+  .mod-strip::-webkit-scrollbar { display: none; }
+  .mod-btn {
+    appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted);
+    font-family: var(--ui); font-size: 12px; font-weight: 600; padding: 6px 9px; border-radius: 6px;
+    cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+  }
+  .mod-btn:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+  .mod-btn.active { color: #11161d; background: var(--amber); border-color: var(--amber); }
+  .dock-actions { display: flex; align-items: center; gap: 6px; padding-left: 8px; border-left: 1px solid var(--border); flex-shrink: 0; }
+  .act-btn {
+    appearance: none; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-family: var(--ui); font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 6px;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s ease;
+  }
+  .act-btn:hover { border-color: var(--amber); color: var(--amber); }
+  .act-btn.on { border-color: var(--amber); background: rgba(255, 171, 71, 0.16); color: var(--amber); }
+  .pad-pill {
+    font-size: 11px; font-weight: 600; color: var(--muted); padding: 4px 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border); white-space: nowrap;
+  }
+  .pad-pill.connected { color: var(--ok); border-color: rgba(123, 224, 144, 0.45); background: rgba(123, 224, 144, 0.1); }
+
+  /* Popovers & Modals */
+  #tour-panel {
+    position: fixed; right: 14px; bottom: 58px; z-index: 60;
+    width: min(680px, calc(100vw - 28px)); max-height: min(74vh, 560px); overflow-y: auto;
+    background: rgba(17, 23, 32, 0.97); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.65); backdrop-filter: blur(14px); display: none;
+  }
+  #tour-panel.open { display: block; }
+  .tour-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .tour-head h2 { font-family: var(--cd); font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+  .tour-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
+  .tour-group { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 10px; }
+  .tour-group h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
+  .tour-item { display: block; width: 100%; text-align: left; background: transparent; border: 0; color: var(--text); font-size: 12.5px; padding: 5px 7px; border-radius: 5px; cursor: pointer; }
+  .tour-item:hover { background: rgba(255, 171, 71, 0.16); color: var(--amber); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 70; background: rgba(7, 10, 15, 0.80);
+    backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: min(860px, 100%); max-height: 88vh; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 24px; box-shadow: 0 24px 64px rgba(0,0,0,0.75);
+  }
+  .modal-card h2 { font-family: var(--cd); font-size: 26px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--amber); margin-bottom: 6px; }
+  .modal-sub { color: var(--muted); font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
+  .qa-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px; }
+  .qa-table th, .qa-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  .qa-table th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .pass-tag { display: inline-block; background: rgba(123, 224, 144, 0.14); color: var(--ok); border: 1px solid rgba(123, 224, 144, 0.35); border-radius: 4px; padding: 2px 6px; font-weight: 700; font-size: 11px; }
+  .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ref-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: pointer; }
+  .ref-card img { width: 100%; height: 102px; object-fit: cover; display: block; }
+  .ref-card span { display: block; padding: 6px 8px; font-size: 11.5px; color: var(--text); font-weight: 600; }
+  .modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--border); }
+  .gh-link { color: #11161d; background: var(--amber); text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 7px 14px; border-radius: 6px; }
+  @media (max-width: 960px) { .brand-title, .pad-pill { display: none; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage-wrap">
+    <iframe id="stage" title="Eve of Destruction Interactive Game UI" allow="gamepad; autoplay"></iframe>
+    <div id="loading-veil">Loading Module…</div>
+  </div>
+  <div id="dock" role="toolbar" aria-label="UI Showcase Controls">
+    <div class="brand"><span class="brand-badge">EOD</span><span class="brand-title">UI Showcase</span></div>
+    <div class="mod-strip" id="mod-strip"></div>
+    <div class="dock-actions">
+      <button class="act-btn" id="btn-tour" type="button">Screens ▾</button>
+      <button class="act-btn" id="btn-about-proj" type="button">About This Project</button>
+      <button class="act-btn" id="btn-qa" type="button">QA &amp; Refs</button>
+      <button class="act-btn" id="btn-dev" type="button" title="Toggle built-in state simulator bar">Test States</button>
+      <span class="pad-pill" id="pad-pill">⌨️ Keys / Pad</span>
+      <button class="act-btn" id="btn-hide" type="button" title="Fullscreen (F1)">Hide</button>
+    </div>
+  </div>
+</div>
+
+<button id="restore-pill" type="button">Show Showcase Bar (F1)</button>
+
+<div id="tour-panel" role="dialog" aria-label="Jump to Screen">
+  <div class="tour-head">
+    <h2>Guided Screen Jump — 60+ Interactive Views</h2>
+    <button class="act-btn" id="btn-tour-close" type="button">Close</button>
+  </div>
+  <div class="tour-grid" id="tour-grid"></div>
+</div>
+
+
+<div class="modal-backdrop" id="about-proj-backdrop" role="dialog" aria-modal="true" aria-label="About This Project">
+  <div class="modal-card" style="max-width:680px;">
+    <h2>About This Project — Test Drive: Eve of Destruction Remaster</h2>
+    <p class="modal-sub" style="color:var(--text);font-size:14px;line-height:1.6;">
+      <strong>Built by Monty</strong> (Sydney, Australia) — a solo-engineered native PC &amp; Apple Silicon Mac remaster of the 2004 PlayStation 2 demolition derby classic, rebuilt from the ground up with no emulator.
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0 18px;">
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:12px;">
+        <div style="font-family:var(--cd);font-size:16px;letter-spacing:0.06em;color:var(--amber);text-transform:uppercase;margin-bottom:4px;">What the Real Game Is Built In</div>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">
+          Written in modern <strong style="color:var(--text);">C++20</strong> with native <strong style="color:var(--text);">Vulkan</strong> (Windows/Linux) and <strong style="color:var(--text);">Metal</strong> (macOS) rendering. Supports up to 128 cars in online multiplayer, 2–4 player split-screen, a custom vinyl Paint Shop, an in-game Workshop mod browser, and a 3D World Editor.
+        </p>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:12px;">
+        <div style="font-family:var(--cd);font-size:16px;letter-spacing:0.06em;color:var(--amber);text-transform:uppercase;margin-bottom:4px;">What This Web Showcase Is Built In</div>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">
+          Pure <strong style="color:var(--text);">HTML, CSS, JavaScript, Three.js (WebGL), Web Gamepad API, and Web Audio</strong>. Runs at your display's native refresh rate (60–240Hz) using time-based animations and streams live mod catalogs and artwork directly from GitHub.
+        </p>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:12px;">
+        <div style="font-family:var(--cd);font-size:16px;letter-spacing:0.06em;color:var(--amber);text-transform:uppercase;margin-bottom:4px;">UX &amp; Accessibility Engineering</div>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">
+          Designed controller-first (plug in an Xbox or PlayStation controller to test live), with full keyboard &amp; mouse parity, live 100%–200% text scaling, high-contrast support, and zero-CLI navigation across 60+ screens.
+        </p>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:12px;">
+        <div style="font-family:var(--cd);font-size:16px;letter-spacing:0.06em;color:var(--amber);text-transform:uppercase;margin-bottom:4px;">Asset &amp; IP Notice</div>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">
+          This is an unofficial fan engineering showcase. The native PC build requires the user's own legally owned disc copy; no ownership of original game assets is claimed.
+        </p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <a class="gh-link" href="https://github.com/catsandsoup/eod-recomp" target="_blank" rel="noopener noreferrer">Explore C++20 Source on GitHub ↗</a>
+      <button class="act-btn" id="btn-about-proj-close" type="button">Close</button>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="qa-backdrop" role="dialog" aria-modal="true" aria-label="QA Parity & Reference Screenshots">
+  <div class="modal-card">
+    <h2>Pass/Fail Acceptance Matrix &amp; Built Reference Captures</h2>
+    <p class="modal-sub">
+      Every UI domain is verified against <code>catsandsoup/eod-recomp/runtime/ui/</code> C++ sources, live <code>catsandsoup/eod-mods/catalog.json</code> streaming, and built game screenshots.
+    </p>
+    <table class="qa-table">
+      <thead><tr><th>UI Domain</th><th>Visual / Fonts</th><th>Assets / CDN</th><th>Controller</th><th>KBM</th><th>State / A11y</th></tr></thead>
+      <tbody>
+        <tr><td>1. First-Run Setup</td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td></tr>
+        <tr><td>2. Unified Play Hub (Home)</td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td></tr>
+        <tr><td>3. Quick Race &amp; 4P Split-Screen</td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td></tr>
+        <tr><td>4. Career &amp; Custom Eves</td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td></tr>
+        <tr><td>5. Online &amp; 128-Car Lobbies</td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td></tr>
+        <tr><td>6. Workshop (Live eod-mods CDN)</td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">LIVE CDN</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td></tr>
+        <tr><td>7. Paint Shop &amp; 3D Garage</td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">81 REFS + 3D</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td></tr>
+        <tr><td>8. Dares, Feats &amp; Lost Events</td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td></tr>
+        <tr><td>9. In-Race HUD, Pause &amp; Results</td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td></tr>
+        <tr><td>10. Settings, Remap &amp; 200% Text</td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td><td><span class="pass-tag">PASS</span></td></tr>
+      </tbody>
+    </table>
+    <div style="font-family:var(--cd);font-size:17px;letter-spacing:0.08em;text-transform:uppercase;color:var(--amber);margin-bottom:4px;">Live C++ Build Reference Captures (docs/mockups/main_menu/built/)</div>
+    <div class="ref-grid" id="ref-grid"></div>
+    <div class="modal-foot" style="margin-top:16px;">
+      <a class="gh-link" href="https://github.com/catsandsoup/eod-recomp" target="_blank" rel="noopener noreferrer">View C++20 Repo on GitHub ↗</a>
+      <button class="act-btn" id="btn-qa-close" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+window.__EOD_EMBEDDED__ = null;
+const MODULES = [{"id": "unified_ui", "label": "Unified Hub", "subtitle": "40+ Screens"}, {"id": "main_menu", "label": "Quick Race & 4P", "subtitle": "Split-Screen & Rules"}, {"id": "workshop", "label": "Workshop (Live CDN)", "subtitle": "Streams eod-mods"}, {"id": "paint_shop", "label": "Paint Shop", "subtitle": "Vinyl Studio"}, {"id": "garage_3d", "label": "3D Garage", "subtitle": "WebGL PBR Showroom"}, {"id": "feats_dares", "label": "Dares & Feats", "subtitle": "26 Challenges"}, {"id": "polish", "label": "Lobby & Polish", "subtitle": "Browser & Prizes"}, {"id": "first_run", "label": "First Run", "subtitle": "Disc Setup"}, {"id": "paint_atlas", "label": "81-Screen Atlas", "subtitle": "Paint Remaster"}];
+const BUILT_REFS = [
+  ['Home Hub', 'home.jpg', 'unified_ui', 'home'],
+  ['Mode Picker', 'mode.jpg', 'main_menu', 'solo'],
+  ['Track Picker', 'track.jpg', 'main_menu', 'solo'],
+  ['Car Picker', 'car.jpg', 'main_menu', 'solo'],
+  ['Race Setup', 'race.jpg', 'main_menu', 'solo'],
+  ['Custom Rules', 'rules.jpg', 'main_menu', 'solo'],
+  ['4P Split-Screen', 'join.jpg', 'main_menu', 'split'],
+  ['Modal Dialog', 'dialog.jpg', 'unified_ui', 'home']
+];
+const TOUR_GROUPS = [
+  { title: "Core Play Hub", items: [
+    { label: "Unified Home Hub", mod: "unified_ui", action: "home" },
+    { label: "Career & Town Hub", mod: "unified_ui", action: "career" },
+    { label: "Quick Race Configurator", mod: "main_menu", action: "solo" },
+    { label: "2–4P Split-Screen Join", mod: "main_menu", action: "split" },
+    { label: "First-Run Disc Setup", mod: "first_run", action: "First screen" }
+  ]},
+  { title: "Online & 128-Car Lobbies", items: [
+    { label: "Multiplayer Hub", mod: "unified_ui", action: "multi" },
+    { label: "Live Server Browser", mod: "polish", action: "Servers" },
+    { label: "128-Player Lobby Grid", mod: "unified_ui", action: "128p" },
+    { label: "Host Migration Event", mod: "unified_ui", action: "hostgone" },
+    { label: "Lobby Chat Overlay", mod: "unified_ui", action: "chat" }
+  ]},
+  { title: "Workshop, Paint & 3D", items: [
+    { label: "Workshop (Live eod-mods)", mod: "workshop", action: "shop" },
+    { label: "Modded Lobby Sync", mod: "workshop", action: "rooms" },
+    { label: "Paint Shop Vinyl Editor", mod: "paint_shop", action: "Place a star" },
+    { label: "3D WebGL Garage Showroom", mod: "garage_3d", action: null },
+    { label: "81-Screen Paint Atlas", mod: "paint_atlas", action: null }
+  ]},
+  { title: "Dares, Gameplay & Access", items: [
+    { label: "Dares & Feats Board", mod: "feats_dares", action: "dares" },
+    { label: "Post-Dare Win Screen", mod: "feats_dares", action: "win" },
+    { label: "In-Race HUD & Pause", mod: "unified_ui", action: "pause" },
+    { label: "Race Results & Replay", mod: "unified_ui", action: "results" },
+    { label: "PC Settings & 200% Text", mod: "unified_ui", action: "bigtext" }
+  ]}
+];
+
+const stage = document.getElementById('stage');
+const veil = document.getElementById('loading-veil');
+const modStrip = document.getElementById('mod-strip');
+const tourPanel = document.getElementById('tour-panel');
+const tourGrid = document.getElementById('tour-grid');
+const qaBackdrop = document.getElementById('qa-backdrop');
+const refGrid = document.getElementById('ref-grid');
+const btnDev = document.getElementById('btn-dev');
+const padPill = document.getElementById('pad-pill');
+
+let currentMod = null, showDevBar = false, pendingAction = null;
+
+function renderDock() {
+  modStrip.innerHTML = '';
+  for (const m of MODULES) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mod-btn' + (m.id === currentMod ? ' active' : '');
+    b.textContent = m.label;
+    b.title = m.label + ' — ' + m.subtitle;
+    b.addEventListener('click', () => loadModule(m.id));
+    modStrip.appendChild(b);
+  }
+}
+
+function renderTour() {
+  tourGrid.innerHTML = '';
+  for (const g of TOUR_GROUPS) {
+    const box = document.createElement('div');
+    box.className = 'tour-group';
+    const h = document.createElement('h3'); h.textContent = g.title; box.appendChild(h);
+    for (const item of g.items) {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'tour-item'; btn.textContent = item.label;
+      btn.addEventListener('click', () => { tourPanel.classList.remove('open'); loadModule(item.mod, item.action); });
+      box.appendChild(btn);
+    }
+    tourGrid.appendChild(box);
+  }
+}
+
+function renderRefs() {
+  refGrid.innerHTML = '';
+  const base = window.__EOD_EMBEDDED__ ? 'https://raw.githubusercontent.com/catsandsoup/eod-recomp/main/docs/mockups/main_menu/built/' : './assets/refs/built/';
+  for (const [label, file, mod, act] of BUILT_REFS) {
+    const card = document.createElement('div');
+    card.className = 'ref-card';
+    card.innerHTML = `<img src="${base + file}" alt="${label}" loading="lazy"><span>${label} (Open Live →)</span>`;
+    card.addEventListener('click', () => { qaBackdrop.classList.remove('open'); loadModule(mod, act); });
+    refGrid.appendChild(card);
+  }
+}
+
+function sendToStage(msg) {
+  try { if (stage.contentWindow) stage.contentWindow.postMessage(msg, '*'); } catch (e) {}
+}
+
+function loadModule(modId, action = null) {
+  if (modId === currentMod && action) {
+    sendToStage({ type: 'eod:jump', action });
+    sendToStage({ type: 'eod:focus' });
+    return;
+  }
+  currentMod = modId;
+  pendingAction = action;
+  renderDock();
+  veil.classList.add('show');
+  try { if (window.location.hash !== '#' + modId) history.replaceState(null, '', '#' + modId); } catch (e) {}
+  if (window.__EOD_EMBEDDED__ && window.__EOD_EMBEDDED__[modId]) {
+    stage.removeAttribute('src');
+    stage.srcdoc = window.__EOD_EMBEDDED__[modId];
+  } else {
+    stage.removeAttribute('srcdoc');
+    stage.src = './modules/' + modId + '/index.html';
+  }
+}
+
+function finishStageReady() {
+  veil.classList.remove('show');
+  sendToStage({ type: 'eod:devbar', show: showDevBar });
+  if (pendingAction) {
+    const act = pendingAction; pendingAction = null;
+    setTimeout(() => sendToStage({ type: 'eod:jump', action: act }), 50);
+  }
+  sendToStage({ type: 'eod:focus' });
+}
+stage.addEventListener('load', finishStageReady);
+
+window.addEventListener('message', (ev) => {
+  const d = ev && ev.data;
+  if (!d || typeof d !== 'object') return;
+  if (d.type === 'eod:ready') finishStageReady();
+  else if (d.type === 'eod:nav' && d.module) loadModule(d.module, d.action || null);
+  else if (d.type === 'eod:toggleDock') document.body.classList.toggle('dock-hidden');
+});
+
+document.getElementById('btn-tour').addEventListener('click', () => tourPanel.classList.toggle('open'));
+document.getElementById('btn-tour-close').addEventListener('click', () => tourPanel.classList.remove('open'));
+const aboutProjBackdrop = document.getElementById('about-proj-backdrop');
+document.getElementById('btn-about-proj').addEventListener('click', () => { tourPanel.classList.remove('open'); qaBackdrop.classList.remove('open'); aboutProjBackdrop.classList.add('open'); });
+document.getElementById('btn-about-proj-close').addEventListener('click', () => aboutProjBackdrop.classList.remove('open'));
+aboutProjBackdrop.addEventListener('click', (e) => { if (e.target === aboutProjBackdrop) aboutProjBackdrop.classList.remove('open'); });
+let refsRendered = false; document.getElementById('btn-qa').addEventListener('click', () => { if (!refsRendered) { renderRefs(); refsRendered = true; } tourPanel.classList.remove('open'); aboutProjBackdrop.classList.remove('open'); qaBackdrop.classList.add('open'); });
+document.getElementById('btn-qa-close').addEventListener('click', () => qaBackdrop.classList.remove('open'));
+qaBackdrop.addEventListener('click', (e) => { if (e.target === qaBackdrop) qaBackdrop.classList.remove('open'); });
+btnDev.addEventListener('click', () => {
+  showDevBar = !showDevBar; btnDev.classList.toggle('on', showDevBar);
+  sendToStage({ type: 'eod:devbar', show: showDevBar });
+});
+document.getElementById('btn-hide').addEventListener('click', () => { tourPanel.classList.remove('open'); document.body.classList.add('dock-hidden'); });
+document.getElementById('restore-pill').addEventListener('click', () => document.body.classList.remove('dock-hidden'));
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'F1') { e.preventDefault(); document.body.classList.toggle('dock-hidden'); }
+  else if (e.key === 'Escape') { tourPanel.classList.remove('open'); qaBackdrop.classList.remove('open'); aboutProjBackdrop.classList.remove('open'); }
+});
+
+function updatePadStatus() {
+  try {
+    const pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
+    padPill.textContent = pads.length ? '🎮 Gamepad Active' : '⌨️ Keys / Pad';
+    padPill.classList.toggle('connected', pads.length > 0);
+  } catch (e) {}
+}
+window.addEventListener('gamepadconnected', updatePadStatus);
+window.addEventListener('gamepaddisconnected', updatePadStatus);
+setInterval(updatePadStatus, 2500);
+
+renderTour();
+const initialHash = (window.location.hash || '').replace('#', '');
+loadModule(MODULES.some(m => m.id === initialHash) ? initialHash : 'unified_ui');
+</script>
+</body>
+</html>
